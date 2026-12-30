@@ -1,6 +1,6 @@
 # onn 4K Pro — Full Lossless Audio Passthrough
 
-### ⬇️ [Download onn-lossless-passthrough-v2.3.zip](https://github.com/kushmint/ONN4k-Lossless-Audio/releases/latest/download/onn-lossless-passthrough-v2.3.zip)
+### ⬇️ [Download onn-lossless-passthrough-v2.4.zip](https://github.com/kushmint/ONN4k-Lossless-Audio/releases/latest/download/onn-lossless-passthrough-v2.4.zip)
 Flash it in Magisk and reboot. [All releases](https://github.com/kushmint/ONN4k-Lossless-Audio/releases)
 
 ---
@@ -82,7 +82,7 @@ If you get it working on another firmware, open an issue.
 
 1. Root your onn 4K Pro with Magisk. Don't have root yet? Use the unlock and
    root script: [onn-4k-pro-2026-unlock-root](https://github.com/kushmint/onn-4k-pro-2026-unlock-root).
-2. Flash `onn-lossless-passthrough-v2.3.zip` in Magisk and reboot.
+2. Flash `onn-lossless-passthrough-v2.4.zip` in Magisk and reboot.
 3. About a minute after boot, the sound cuts out briefly as the module kicks in.
 4. Done.
 
@@ -223,6 +223,13 @@ The module also enables hidden audio options that onn left in the firmware:
 
 ## Changelog
 
+### v2.4
+- **Long movies with TrueHD or DTS-HD MA no longer freeze or stop after 2 GB of audio**
+  (about 48 to 70 minutes in, depending on the bitrate). This is a bug in Android itself: it
+  returns the number of bytes sent as a signed 32-bit number, and once that overflows, players
+  that send raw audio (Just Player and other ExoPlayer apps) are told the position is 0. The
+  module fixes two instructions in the audio service's memory. No files are changed.
+
 ### v2.3
 - **7.1 DTS-HD MA and DTS:X now bitstream in ExoPlayer apps** (Nuvio, Just
   Player, …). Before, those apps decoded 7.1 DTS tracks to 7.1 PCM in software,
@@ -278,5 +285,9 @@ breaks.
   module, kernel helper, and Settings overlay
 - DTS-HD MA / DTS:X lossless passthrough, the TrueHD bypass fix, and US-unit
   support by [kushmint](https://github.com/kushmint)
+- **UnknownLyrker** for finding that the audio timing breaks at 2 GB, with the logs and
+  measurements that led to the v2.4 fix
+- **StankyJawnz** for independently confirming the cause of the 2 GB bug in Android's
+  AudioFlinger, and for coming up with a fix as well
 
 The kernel helper is GPL-2.0.

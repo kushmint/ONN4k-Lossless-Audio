@@ -8,3 +8,7 @@ sleep 15
 
 . "$MODDIR/common/compat.sh"
 . "$MODDIR/common/apply.sh"
+
+# only reached when passthrough is active
+. "$MODDIR/common/position.sh"
+position_watch
