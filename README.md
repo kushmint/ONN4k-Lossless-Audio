@@ -1,6 +1,6 @@
 # onn 4K Pro — Full Lossless Audio Passthrough
 
-### ⬇️ [Download onn-lossless-passthrough-v2.5.zip](https://github.com/kushmint/ONN4k-Lossless-Audio/releases/latest/download/onn-lossless-passthrough-v2.5.zip)
+### ⬇️ [Download onn-lossless-passthrough-v2.6.zip](https://github.com/kushmint/ONN4k-Lossless-Audio/releases/latest/download/onn-lossless-passthrough-v2.6.zip)
 Flash it in Magisk and reboot. [All releases](https://github.com/kushmint/ONN4k-Lossless-Audio/releases)
 
 ---
@@ -82,7 +82,7 @@ If you get it working on another firmware, open an issue.
 
 1. Root your onn 4K Pro with Magisk. Don't have root yet? Use the unlock and
    root script: [onn-4k-pro-2026-unlock-root](https://github.com/kushmint/onn-4k-pro-2026-unlock-root).
-2. Flash `onn-lossless-passthrough-v2.5.zip` in Magisk and reboot.
+2. Flash `onn-lossless-passthrough-v2.6.zip` in Magisk and reboot.
 3. About a minute after boot, the sound cuts out briefly as the module kicks in.
 4. Done.
 
@@ -222,6 +222,12 @@ The module also enables hidden audio options that onn left in the firmware:
   "passthrough" for every format your receiver supports.
 
 ## Changelog
+
+### v2.6
+- **Quieter system log during passthrough.** Two harmless audio warnings (TrueHD "parse fail or not
+  enough data", about 24 a second, and DTS "Invalid input buffer", about 280 a second) filled the
+  log and pushed out useful messages. They are now skipped when nothing is wrong; the same
+  messages for real errors are still logged. Playback is unchanged.
 
 ### v2.5
 - **TrueHD no longer skips where a film's audio timing has a gap** (Moana 2 at 57 seconds), **or

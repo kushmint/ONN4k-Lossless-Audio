@@ -96,3 +96,12 @@ libdolbyms12.so; the HAL then drops audio and re-inits the encoder (~50 ms).
   else is the same on CA and US.
 - To capture the encoder's input: mkdir /data/vendor/audiohal (audioserver), setprop vendor.media.audiohal.ms12.dump
   0x20, and allow hal_audio_default vendor_data_file:file append.
+
+## v2.6 (2027-01-02): quieter log (common/quietlog.sh)
+- TrueHD "parse fail or not enough data": aml_truehd_parser_process returns -1 for "need more data" and -2 for real
+  errors. HAL file offset 0xb133c (CA) / 0xb1334 (US): ble -> blt, so only -2 logs. -1 takes the normal path (no unit,
+  input consumed, return 0), same result.
+- DTS "Invalid input buffer": aml_hw_mixer_mixing_by_format (libamaudioutils.so, 0x15dae) logs for a NULL buffer or size
+  0; now only for NULL with a size. It always returns 0 and the HAL ignores that.
+- A log.tag level won't do for TrueHD: "mat_encoder_process error" has the same tag and priority.
+- Checked in Unicorn (same results, only the log call goes) and on the CA box with TrueHD and DTS-HD: 0 of either line.
