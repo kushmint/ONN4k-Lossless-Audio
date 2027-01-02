@@ -1,6 +1,6 @@
 # onn 4K Pro — Full Lossless Audio Passthrough
 
-### ⬇️ [Download onn-lossless-passthrough-v2.4.zip](https://github.com/kushmint/ONN4k-Lossless-Audio/releases/latest/download/onn-lossless-passthrough-v2.4.zip)
+### ⬇️ [Download onn-lossless-passthrough-v2.5.zip](https://github.com/kushmint/ONN4k-Lossless-Audio/releases/latest/download/onn-lossless-passthrough-v2.5.zip)
 Flash it in Magisk and reboot. [All releases](https://github.com/kushmint/ONN4k-Lossless-Audio/releases)
 
 ---
@@ -82,7 +82,7 @@ If you get it working on another firmware, open an issue.
 
 1. Root your onn 4K Pro with Magisk. Don't have root yet? Use the unlock and
    root script: [onn-4k-pro-2026-unlock-root](https://github.com/kushmint/onn-4k-pro-2026-unlock-root).
-2. Flash `onn-lossless-passthrough-v2.4.zip` in Magisk and reboot.
+2. Flash `onn-lossless-passthrough-v2.5.zip` in Magisk and reboot.
 3. About a minute after boot, the sound cuts out briefly as the module kicks in.
 4. Done.
 
@@ -222,6 +222,14 @@ The module also enables hidden audio options that onn left in the firmware:
   "passthrough" for every format your receiver supports.
 
 ## Changelog
+
+### v2.5
+- **TrueHD no longer skips where a film's audio timing has a gap** (Moana 2 at 57 seconds), **or
+  after resuming or seeking**. Both are bugs in Dolby's encoder on the box: its output limit is
+  16 bytes too small for a full frame, and it can't handle a new position that needs less lead
+  time than the old one. It then failed (`mat_encoder_process error 106`) and was restarted. The
+  module fixes both in the audio HAL's memory. No files are changed.
+- Tested on the Canadian and US units: Moana 2 plays past 57 seconds without a skip on both.
 
 ### v2.4
 - **Long movies with TrueHD or DTS-HD MA no longer freeze or stop after 2 GB of audio**

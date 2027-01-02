@@ -80,3 +80,19 @@ decoder too). Our 7.1 profiles were DTS_HD (mixPorts) and DTS on the device port
 Fix: static `dts raw` 7.1 profile on `ms12 direct` + `compress offload`. After: HAL opens DTS_HD 0x63f
 flags 0x11, DtsHdPT bursts, card0 device1 192k x 8, HDMITX "DTS-HD MA"; Denon showed DTS:X.
 TrueHD 7.1 (Grinch FGT) unchanged: RAW_DIRECT, MAT bypass, HDMITX "Dolby TrueHD".
+
+## v2.5 (2027-01-02): TrueHD skips, MAT encoder error 106
+Moana 2 (Nuvio) skipped at 57 s: `mat_encoder_process error 106` = "Insufficient output buffer capacity" in
+libdolbyms12.so; the HAL then drops audio and re-inits the encoder (~50 ms).
+- At AU 68650 (57.2 s) input_timing jumps +1708 samples while output_timing is continuous: 110820 bytes of padding.
+  Capacity (0x2805f0: 61408) < one full frame from position 0 (61424), so it depends on the frame phase (~85% fail).
+- The HAL keeps one encoder across streams (freed only in get_dolby_ms12_cleanup or on error). After a seek/resume
+  pad = old FIFO - new FIFO; if negative, `& mask` at 0x281c40 wraps it to ~4 MB -> 106 as well.
+- Fix: common/matenc.sh, 0x280620 (1 instruction) + 0x281c14 (12 instructions, in place). VA = file offset.
+- The HAL maps the library from /dev/audio_utils; patching the tmpfs file in /odm/lib/ms12 does nothing.
+- Checked by running the library in Unicorn on the captured stream: gap 9/12 -> 0/12 failures, random seeks 51/60 ->
+  0/60, output otherwise byte-identical. On the CA box (Denon): no skip, no errors over 4 streams with seeks.
+- 32 bytes at 0x41a80f (data) change on every boot, so matenc.sh hashes only the first 0x410000 bytes. Everything
+  else is the same on CA and US.
+- To capture the encoder's input: mkdir /data/vendor/audiohal (audioserver), setprop vendor.media.audiohal.ms12.dump
+  0x20, and allow hal_audio_default vendor_data_file:file append.

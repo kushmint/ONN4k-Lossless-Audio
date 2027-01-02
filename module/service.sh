@@ -11,4 +11,6 @@ sleep 15
 
 # only reached when passthrough is active
 . "$MODDIR/common/position.sh"
+. "$MODDIR/common/matenc.sh"
+matenc_watch &
 position_watch
